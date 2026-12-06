@@ -1,0 +1,39 @@
+{
+  "_comment": "Single source of truth for the doodle-Blender look. Read by tools/validate_timeline.py, tools/build_package.py and blender/build_scene.py.",
+  "fps": 30,
+  "resolution": [1080, 1920],
+  "sensor_mm": 36,
+  "ink": "#111111",
+  "paper": "#FFFFFF",
+  "forbidden_hex": ["#000000"],
+  "sprite_size_m": [1.6, 2.4],
+  "gag_size_m": 0.9,
+  "world": {
+    "background": "#0a1426",
+    "background_range": ["#081021", "#0d1b2a"],
+    "volume_density": 0.02,
+    "volume_density_range": [0.015, 0.025],
+    "volume_anisotropy": 0.3,
+    "fill_color": "#3a5a8c",
+    "warm_colors": ["#ffaa44", "#ffd180"]
+  },
+  "limits": {
+    "max_caption_words": 8,
+    "max_characters": 4,
+    "bottom_third_ndc": -0.3333,
+    "snap_frames": 8,
+    "wobble_hold_frames": [3, 4],
+    "lens_mm": [40, 45],
+    "min_runtime_s": 60,
+    "max_runtime_s": 90,
+    "squash_margin": 1.04
+  },
+  "locations": {
+    "valley":  {"floor": "#2b3a47", "wall": "#1c2a38"},
+    "plaza":   {"floor": "#3a3548", "wall": "#25233a"},
+    "hall":    {"floor": "#2a2f46", "wall": "#1a1e34"},
+    "terrace": {"floor": "#2e4147", "wall": "#1d2f3a"}
+  },
+  "camera_types": ["close-up", "medium", "wide", "low angle"],
+  "zone_spacing_m": 30
+}

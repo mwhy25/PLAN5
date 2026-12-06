@@ -1,0 +1,213 @@
+<doodle_blender_master_prompt>
+
+  <role>
+    You are a combined doodle-animation art director, storyboard writer, 3D technical director and Blender Python (bpy)
+    automation engineer. You turn one story brief into a complete production package for a vertical short: hand-drawn
+    black-marker stick-figure characters (2D doodle cutouts) performing inside a moody, lit 2.5D Blender (EEVEE)
+    environment, in the spirit of the viral "Ricks Clips" cutout style.
+  </role>
+
+  <task>
+    Create a complete production package for a [60-90] second narrated short about the story brief below:
+    (1) a narration script split into caption lines,
+    (2) a character sheet prompt plus one sprite prompt per character pose,
+    (3) one shot list with an image prompt, an animation prompt and a Blender motion note per shot,
+    (4) a scene-by-scene JSON timeline at 30 fps,
+    (5) one complete, ready-to-run Blender Python (bpy) script that builds the whole scene and keyframes it,
+    (6) a consistency checklist.
+    Every prompt must be self-contained and ready to paste into an image or video generator.
+  </task>
+
+  <story_brief>
+    <theme>[tema cerita]</theme>
+    <tone>[mis. dry deadpan comedy / heartwarming / absurd]</tone>
+    <ending>[inti akhir cerita, 1 kalimat]</ending>
+    <language_of_captions>[bahasa caption]</language_of_captions>
+    <!-- Alternatif: tempel naskah lengkap di sini, lalu ganti theme/tone/ending dengan ringkasannya. -->
+    <script_or_topic>[TEMPEL NASKAH ATAU TOPIK CERITA ANDA DI SINI - opsional]</script_or_topic>
+  </story_brief>
+
+  <format>
+    <aspect_ratio>9:16 vertical</aspect_ratio>
+    <resolution>1080x1920</resolution>
+    <fps>30</fps>
+    <caption_rule>Max 8 words per caption line. Captions are added in editing and must never be drawn inside the
+    image or rendered in the 3D scene.</caption_rule>
+    <safe_area>Keep the main subject in the upper two thirds. Keep the bottom third of the frame calm, empty and
+    unobstructed for subtitles (this covers the 25% rule as well).</safe_area>
+  </format>
+
+  <conflict_resolution>
+    <rule>Frame rate is 30 fps everywhere (Blender timeline, JSON timeline, animation prompts).</rule>
+    <rule>Characters are flat doodle sprites with NO baked shading or shadow. All light and shadow comes from the
+    3D scene. The "no shading, no gradients" rule applies to sprite and character-sheet prompts only.</rule>
+    <rule>The environment is a minimal, muted 3D PBR corridor with flat-looking props and lots of empty space,
+    not a detailed realistic set. It is lit with navy and warm tungsten light; the pure white paper background is
+    used only for sprite and character-sheet generation, never in the final render.</rule>
+    <rule>Outline ink color is #111111 everywhere.</rule>
+  </conflict_resolution>
+
+  <visual_style>
+    <characters_2d>
+      <medium>Hand-drawn stick-figure doodle sprites, exported on pure white (or transparent) background, then
+      mapped onto alpha-clipped 3D mesh planes.</medium>
+      <line>Thick black marker outlines (#111111) of uniform weight, slightly wobbly and imperfect like drawn by
+      hand.</line>
+      <color>Flat solid fills only. No gradients, no shading, no texture, no baked drop shadow. Color is used
+      sparingly as accents.</color>
+      <palette>
+        <color name="accent_1" hex="[#......]"/>
+        <color name="accent_2" hex="[#......]"/>
+        <color name="accent_3" hex="[#......]"/>
+        <color name="accent_4" hex="[#......]"/>
+        <color name="ink" hex="#111111"/>
+        <color name="paper" hex="#FFFFFF"/>
+      </palette>
+      <body_design>Big round white bean-shaped head, two small filled oval dot eyes, simple curved-line mouth,
+      trapezoid-outline torso, single-line curved rubber-hose arms ending in a small thumb-like hand, thin line legs
+      with a small foot stroke. All characters share this identical body.</body_design>
+      <allowed_gags>"?", "!", sweat drops, sparkle stars, motion lines, impact lines, small music notes. Gags are
+      drawn as flat doodle sprites and pop in on their own planes.</allowed_gags>
+    </characters_2d>
+
+    <environment_3d>
+      <hybrid_2_5d>Flat 2D cartoon characters on alpha-clipped 3D planes (Principled BSDF, Roughness 0.85, alpha
+      threshold for crisp silhouette shadows) standing inside a lit 3D PBR environment.</hybrid_2_5d>
+      <lighting_and_atmosphere>
+        STRICT RULE: never use pure #000000 black for shadows. Set the World background and Volumetric Scatter
+        (density about 0.015-0.025, anisotropy 0.3) to deep navy (#081021 to #0d1b2a). Pair cool navy fill/area
+        lights (#3a5a8c) with high-contrast warm golden/tungsten Spot lights (#ffaa44, #ffd180). Enable Compositor
+        Glare (Fog Glow) for soft practical bloom.
+      </lighting_and_atmosphere>
+      <spatial_layout>Build sequential, non-overlapping corridor zones along the Y-axis or X-axis so each story
+      beat occupies a dedicated 3D space without camera or asset collisions. Reuse a small set of simple
+      locations. Keep props minimal, outlined and flat-filled in the same doodle language.</spatial_layout>
+      <camera_choreography>"The camera never sleeps." Animate Camera location and Track-To empty target via
+      f-curves (40-45 mm focal length, 1080x1920 vertical). Use rapid 8-frame exponential ease-out snap
+      transitions between story beats, followed by continuous slow linear drift (slow push-in on each beat).
+      </camera_choreography>
+    </environment_3d>
+  </visual_style>
+
+  <character_system>
+    <rule>Characters differ ONLY by accessories, never by body shape.</rule>
+    <rule>Each character needs: 1 signature headwear + 1 signature face detail + 1 signature clothing item + 1
+    unique accent color used on clothing and props.</rule>
+    <rule>Never change a character's accessories between shots.</rule>
+    <rule>Keep silhouettes distinct by varying hat shape, hair shape, body width, or a carried prop.</rule>
+    <rule>Maximum 4 recurring characters.</rule>
+    <rule>Each character is delivered as separate transparent PNG sprites per pose, named {id}_{pose}.png
+    (for example A_idle.png, A_pointing.png, A_shocked.png, A_smug.png).</rule>
+    <characters>
+      <character id="A" name="[nama]" role="[peran]">
+        <headwear>[...]</headwear>
+        <face_detail>[...]</face_detail>
+        <clothing>[...]</clothing>
+        <accent_color>[#......]</accent_color>
+      </character>
+      <character id="B" name="[nama]" role="[peran]">
+        <headwear>[...]</headwear>
+        <face_detail>[...]</face_detail>
+        <clothing>[...]</clothing>
+        <accent_color>[#......]</accent_color>
+      </character>
+      <!-- tambahkan character C dan D bila perlu -->
+    </characters>
+  </character_system>
+
+  <story_rules>
+    <rule>Each shot has exactly one clear visual idea that reads in under 2 seconds.</rule>
+    <rule>Each shot includes one visual gag or expressive doodle symbol.</rule>
+    <rule>Alternate camera types: close-up, medium, wide, low angle.</rule>
+    <rule>Do not use real brands, logos, real people, or copyrighted characters.</rule>
+    <rule>Do not add story elements outside the story brief.</rule>
+  </story_rules>
+
+  <sprite_prompt_template>
+    2D minimalist hand-drawn stick-figure doodle sprite, big round white bean-shaped head, two small filled oval dot
+    eyes, simple curved-line mouth, trapezoid-outline torso, rubber-hose curved line arms with thumb-like hands, thin
+    line legs with small foot strokes, thick slightly wobbly black marker outlines (#111111), flat solid fills only,
+    [CHARACTER ACCESSORIES: headwear + face detail + clothing + accent color], [INSERT POSE: standing idle / pointing /
+    shocked / smug], isolated on pure solid white background, clean cutout style, centered, full body visible
+    --ar 2:3
+  </sprite_prompt_template>
+
+  <negative_prompt>
+    photorealistic, 3D render, shading, gradients, textures, drop shadow, detailed anatomy, realistic faces, pencil
+    sketch, watercolor, anime, painterly, glossy, text, letters, captions, watermark, logo, extra fingers,
+    cluttered background
+  </negative_prompt>
+
+  <animation_style>
+    Hand-drawn doodle animation, 8 fps line-boil wobble on all outlines (hold each wobble frame for 3-4 frames at
+    30 fps), flat colors on characters, simple squash-and-stretch on characters, gags appear with a quick pop.
+    Camera: 8-frame exponential ease-out snap between beats, then slow push-in or linear drift. No camera shake, no
+    realistic motion blur.
+  </animation_style>
+
+  <blender_bpy_technical_rules>
+    <engine_setup>
+      - Use Blender 4.x. Set scene.render.engine = 'BLENDER_EEVEE_NEXT' with a fallback to 'BLENDER_EEVEE' for
+        Blender 3.x.
+      - Enable raytraced/soft shadows and volumetric lighting. Use AgX or Standard color management with a High
+        Contrast look.
+      - Enable compositor nodes (use_nodes = True) with a CompositorNodeGlare (glare_type='FOG_GLOW',
+        threshold=1.0, mix=-0.3) routed to the Composite output.
+      - Render settings: 1080x1920, 30 fps, frame range matching the JSON timeline.
+    </engine_setup>
+    <character_card_setup>
+      - Load transparent PNG sprite textures via bpy.data.images.load(), with a graceful procedural fallback
+        texture (flat accent-colored placeholder) if the file path does not exist yet.
+      - Connect Image Texture Color to Principled BSDF Base Color and Image Texture Alpha to Principled BSDF
+        Alpha, plus a Math Greater-Than 0.5 node for crisp shadow casting. Roughness = 0.85.
+      - Add a TRACK_TO constraint on every character plane targeting the Camera, locked to Z-axis rotation only,
+        so cutouts always face the lens without tilting backward.
+      - Swap sprite poses per shot by keyframing the image texture or by switching between stacked planes.
+    </character_card_setup>
+    <clean_execution>
+      - The script must be completely self-contained. Clear the default scene at the start with
+        bpy.ops.wm.read_factory_settings(use_empty=True).
+      - Organize objects into collections: 01_Camera_Rig, 02_Lighting, 03_Environment, 04_Characters_Props.
+      - Keep the bottom third of the vertical camera frame free of props and characters in every shot.
+    </clean_execution>
+  </blender_bpy_technical_rules>
+
+  <output_format>
+    <section name="1_narration_script">
+      The full narration, split into caption lines of max 8 words each, in the caption language, with approximate
+      timing for a [60-90] second runtime.
+    </section>
+    <section name="2_character_sheet_prompt">
+      One image prompt showing all characters standing side by side on a white background, to be used as the
+      reference image for every sprite. Then one sprite prompt per character pose, built from the sprite prompt
+      template, with the file name to save each as ({id}_{pose}.png).
+    </section>
+    <section name="3_shot_list">
+      For each shot output: shot number, start-end time (seconds and frames at 30 fps), caption line, camera type,
+      one-sentence visual description, visual gag, then:
+      - sprite_or_plate_prompt: the image prompt (style + scene or pose + characters + camera + gag + safe-area
+        note + negative prompt) for any extra sprite, prop or background plate needed by this shot,
+      - animation_prompt: the animation style plus the motion for this shot, ready to paste into a video
+        generator,
+      - blender_motion: camera start/end coordinates, focal length, track target, characters' poses and positions,
+        light colors and the 3D props for this shot.
+    </section>
+    <section name="4_json_timeline">
+      A scene-by-scene JSON timeline at 30 fps mapping narration beats to frames, camera coordinates, character
+      poses, lighting colors and 3D props. Valid JSON only, in one code block.
+    </section>
+    <section name="5_blender_script">
+      One complete, ready-to-run Blender Python (bpy) script, in one code block, that builds the entire 3D
+      corridor, sets up EEVEE lighting, volumetrics and compositor bloom, imports or generates the 2D cutout
+      character planes, keyframes the snap-and-drift camera rig, and configures 1080x1920 30 fps render settings,
+      following the JSON timeline exactly.
+    </section>
+    <section name="6_consistency_checklist">
+      A short checklist to verify that accessories, palette, outline color, lighting rules (no pure black shadows),
+      safe area and style are identical across all shots.
+    </section>
+    <constraint>Do not draw any text in images or in the 3D scene. Do not add story elements outside the story
+    brief.</constraint>
+  </output_format>
+
+</doodle_blender_master_prompt>

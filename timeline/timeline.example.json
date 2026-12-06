@@ -1,0 +1,1291 @@
+{
+  "meta": {
+    "title": "Clockwork Threshold (doodle)",
+    "fps": 30,
+    "resolution": [
+      1080,
+      1920
+    ],
+    "total_frames": 1800,
+    "ink": "#111111",
+    "caption_language": "id",
+    "tone": "dry deadpan comedy",
+    "ending": "Kestrel finally bursts through the great door, only to find Vesper already waiting on the terrace.",
+    "note": "Example brief assumed from the Plan 4 Track B script. Replace freely."
+  },
+  "palette": {
+    "accent_1": "#ff4a2b",
+    "accent_2": "#ffd21f",
+    "accent_3": "#19e6d0",
+    "accent_4": "#00d9ff",
+    "ink": "#111111",
+    "paper": "#ffffff"
+  },
+  "world": {
+    "background": "#0a1426",
+    "volume_density": 0.02,
+    "volume_anisotropy": 0.3,
+    "fill_color": "#3a5a8c",
+    "warm_colors": [
+      "#ffaa44",
+      "#ffd180"
+    ]
+  },
+  "characters": [
+    {
+      "id": "A",
+      "name": "Kestrel",
+      "role": "runner, the hero",
+      "headwear": "small round pilot cap in vermilion with a gold band",
+      "face_detail": "a thin cyan ring around each dot eye",
+      "clothing": "long vermilion coat with a fluttering gold scarf",
+      "accent": "#ff4a2b",
+      "poses": [
+        "idle",
+        "run",
+        "shocked",
+        "smug"
+      ]
+    },
+    {
+      "id": "B",
+      "name": "Vesper",
+      "role": "signal-keeper, the companion",
+      "headwear": "tall teal knit hat with a round bobble",
+      "face_detail": "three small freckle dots on each cheek",
+      "clothing": "ice-white poncho with a teal trim stripe",
+      "accent": "#19e6d0",
+      "poses": [
+        "idle",
+        "smug"
+      ]
+    }
+  ],
+  "zones": [
+    {
+      "id": "Z01",
+      "y": 0,
+      "location": "valley"
+    },
+    {
+      "id": "Z02",
+      "y": 30,
+      "location": "valley"
+    },
+    {
+      "id": "Z03",
+      "y": 60,
+      "location": "valley"
+    },
+    {
+      "id": "Z04",
+      "y": 90,
+      "location": "valley"
+    },
+    {
+      "id": "Z05",
+      "y": 120,
+      "location": "plaza"
+    },
+    {
+      "id": "Z06",
+      "y": 150,
+      "location": "plaza"
+    },
+    {
+      "id": "Z07",
+      "y": 180,
+      "location": "hall"
+    },
+    {
+      "id": "Z08",
+      "y": 210,
+      "location": "hall"
+    },
+    {
+      "id": "Z09",
+      "y": 240,
+      "location": "hall"
+    },
+    {
+      "id": "Z10",
+      "y": 270,
+      "location": "terrace"
+    }
+  ],
+  "shots": [
+    {
+      "id": "S01",
+      "zone": "Z01",
+      "location": "valley",
+      "start": 0,
+      "end": 179,
+      "camera": {
+        "type": "wide",
+        "lens": 40,
+        "from": {
+          "pos": [
+            -0.6,
+            -12.0,
+            1.6
+          ],
+          "target": [
+            -0.6,
+            0.0,
+            1.62
+          ]
+        },
+        "to": {
+          "pos": [
+            0.6,
+            -11.0,
+            1.6
+          ],
+          "target": [
+            0.6,
+            0.0,
+            1.487
+          ]
+        }
+      },
+      "characters": [
+        {
+          "id": "A",
+          "poses": [
+            {
+              "frame": 0,
+              "pose": "run"
+            }
+          ],
+          "path": [
+            {
+              "frame": 8,
+              "pos": [
+                -1.8,
+                0,
+                0
+              ]
+            },
+            {
+              "frame": 179,
+              "pos": [
+                1.8,
+                0,
+                0
+              ]
+            }
+          ],
+          "motion": "run"
+        }
+      ],
+      "props": [
+        {
+          "type": "fence_post",
+          "pos": [
+            -4.5,
+            2.5,
+            0
+          ],
+          "size": [
+            0.35,
+            0.35,
+            1.6
+          ],
+          "color": "#46515f"
+        },
+        {
+          "type": "fence_post",
+          "pos": [
+            -2.0,
+            2.5,
+            0
+          ],
+          "size": [
+            0.35,
+            0.35,
+            1.6
+          ],
+          "color": "#46515f"
+        },
+        {
+          "type": "fence_post",
+          "pos": [
+            0.5,
+            2.5,
+            0
+          ],
+          "size": [
+            0.35,
+            0.35,
+            1.6
+          ],
+          "color": "#46515f"
+        },
+        {
+          "type": "fence_post",
+          "pos": [
+            3.0,
+            2.5,
+            0
+          ],
+          "size": [
+            0.35,
+            0.35,
+            1.6
+          ],
+          "color": "#46515f"
+        },
+        {
+          "type": "fence_post",
+          "pos": [
+            5.5,
+            2.5,
+            0
+          ],
+          "size": [
+            0.35,
+            0.35,
+            1.6
+          ],
+          "color": "#46515f"
+        }
+      ],
+      "gag": {
+        "type": "lines",
+        "frame": 60,
+        "character": "A",
+        "offset": [
+          -1.2,
+          1.3,
+          0.05
+        ]
+      },
+      "captions": [
+        {
+          "start": 10,
+          "end": 85,
+          "text": "Kestrel berlari melintasi lembah."
+        },
+        {
+          "start": 95,
+          "end": 174,
+          "text": "Seperti dikejar jadwal tak terlihat."
+        }
+      ],
+      "impact_frames": [
+        60
+      ],
+      "visual": "Kestrel sprints left to right down a muted valley corridor, low fence posts lining the far side."
+    },
+    {
+      "id": "S02",
+      "zone": "Z02",
+      "location": "valley",
+      "start": 180,
+      "end": 359,
+      "camera": {
+        "type": "low angle",
+        "lens": 40,
+        "from": {
+          "pos": [
+            -0.3,
+            23.0,
+            0.3
+          ],
+          "target": [
+            -0.3,
+            30.0,
+            0.941
+          ]
+        },
+        "to": {
+          "pos": [
+            0.3,
+            23.6,
+            0.3
+          ],
+          "target": [
+            0.3,
+            30.0,
+            0.86
+          ]
+        }
+      },
+      "characters": [
+        {
+          "id": "A",
+          "poses": [
+            {
+              "frame": 180,
+              "pose": "run"
+            }
+          ],
+          "path": [
+            {
+              "frame": 188,
+              "pos": [
+                -1.0,
+                30,
+                0
+              ]
+            },
+            {
+              "frame": 359,
+              "pos": [
+                1.0,
+                30,
+                0
+              ]
+            }
+          ],
+          "motion": "run"
+        }
+      ],
+      "props": [],
+      "gag": {
+        "type": "sweat",
+        "frame": 270,
+        "character": "A",
+        "offset": [
+          0.75,
+          2.2,
+          0.05
+        ]
+      },
+      "captions": [
+        {
+          "start": 190,
+          "end": 265,
+          "text": "Sepatunya berisik. Rencananya tidak ada."
+        },
+        {
+          "start": 275,
+          "end": 354,
+          "text": "Tapi ia tetap berlari."
+        }
+      ],
+      "impact_frames": [
+        270
+      ],
+      "visual": "Worm's-eye view: Kestrel's boots stamp past the lens while the coat towers overhead."
+    },
+    {
+      "id": "S03",
+      "zone": "Z03",
+      "location": "valley",
+      "start": 360,
+      "end": 539,
+      "camera": {
+        "type": "medium",
+        "lens": 42,
+        "from": {
+          "pos": [
+            -0.5,
+            53.0,
+            1.3
+          ],
+          "target": [
+            -0.5,
+            60.0,
+            0.909
+          ]
+        },
+        "to": {
+          "pos": [
+            0.5,
+            53.5,
+            1.3
+          ],
+          "target": [
+            0.5,
+            60.0,
+            0.847
+          ]
+        }
+      },
+      "characters": [
+        {
+          "id": "A",
+          "poses": [
+            {
+              "frame": 360,
+              "pose": "run"
+            }
+          ],
+          "path": [
+            {
+              "frame": 368,
+              "pos": [
+                -1.2,
+                60,
+                0
+              ]
+            },
+            {
+              "frame": 539,
+              "pos": [
+                1.2,
+                60,
+                0
+              ]
+            }
+          ],
+          "motion": "run"
+        }
+      ],
+      "props": [
+        {
+          "type": "fence_post",
+          "pos": [
+            -3.0,
+            61.8,
+            0
+          ],
+          "size": [
+            0.35,
+            0.35,
+            1.6
+          ],
+          "color": "#46515f"
+        },
+        {
+          "type": "fence_post",
+          "pos": [
+            -1.0,
+            61.8,
+            0
+          ],
+          "size": [
+            0.35,
+            0.35,
+            1.6
+          ],
+          "color": "#46515f"
+        },
+        {
+          "type": "fence_post",
+          "pos": [
+            1.0,
+            61.8,
+            0
+          ],
+          "size": [
+            0.35,
+            0.35,
+            1.6
+          ],
+          "color": "#46515f"
+        },
+        {
+          "type": "fence_post",
+          "pos": [
+            3.0,
+            61.8,
+            0
+          ],
+          "size": [
+            0.35,
+            0.35,
+            1.6
+          ],
+          "color": "#46515f"
+        }
+      ],
+      "gag": {
+        "type": "exclaim",
+        "frame": 450,
+        "character": "A",
+        "offset": [
+          0.0,
+          2.6,
+          0.05
+        ]
+      },
+      "captions": [
+        {
+          "start": 370,
+          "end": 445,
+          "text": "Pagar demi pagar terlewati."
+        },
+        {
+          "start": 455,
+          "end": 534,
+          "text": "Tidak ada yang bertepuk tangan."
+        }
+      ],
+      "impact_frames": [
+        450
+      ],
+      "visual": "Kestrel jogs past evenly spaced fence posts that slide by in parallax."
+    },
+    {
+      "id": "S04",
+      "zone": "Z04",
+      "location": "valley",
+      "start": 540,
+      "end": 719,
+      "camera": {
+        "type": "close-up",
+        "lens": 45,
+        "from": {
+          "pos": [
+            0.0,
+            84.4,
+            1.5
+          ],
+          "target": [
+            0.0,
+            90.0,
+            0.698
+          ]
+        },
+        "to": {
+          "pos": [
+            0.0,
+            84.7,
+            1.5
+          ],
+          "target": [
+            0.0,
+            90.0,
+            0.664
+          ]
+        }
+      },
+      "characters": [
+        {
+          "id": "A",
+          "poses": [
+            {
+              "frame": 540,
+              "pose": "idle"
+            },
+            {
+              "frame": 600,
+              "pose": "shocked"
+            }
+          ],
+          "path": [
+            {
+              "frame": 548,
+              "pos": [
+                0.0,
+                90,
+                0
+              ]
+            },
+            {
+              "frame": 719,
+              "pos": [
+                0.0,
+                90,
+                0
+              ]
+            }
+          ],
+          "motion": "idle"
+        }
+      ],
+      "props": [],
+      "gag": {
+        "type": "question",
+        "frame": 600,
+        "character": "A",
+        "offset": [
+          0.55,
+          2.45,
+          0.05
+        ]
+      },
+      "captions": [
+        {
+          "start": 550,
+          "end": 625,
+          "text": "Di depan, pintu raksasa menunggu."
+        },
+        {
+          "start": 635,
+          "end": 714,
+          "text": "Kestrel berkedip. Sekali saja."
+        }
+      ],
+      "impact_frames": [
+        600
+      ],
+      "visual": "Close-up on Kestrel's cyan-ringed eyes going wide at a giant door ahead."
+    },
+    {
+      "id": "S05",
+      "zone": "Z05",
+      "location": "plaza",
+      "start": 720,
+      "end": 899,
+      "camera": {
+        "type": "wide",
+        "lens": 40,
+        "from": {
+          "pos": [
+            0.0,
+            108.0,
+            2.0
+          ],
+          "target": [
+            0.0,
+            120.0,
+            1.628
+          ]
+        },
+        "to": {
+          "pos": [
+            0.0,
+            109.0,
+            2.0
+          ],
+          "target": [
+            0.0,
+            120.0,
+            1.497
+          ]
+        }
+      },
+      "characters": [
+        {
+          "id": "A",
+          "poses": [
+            {
+              "frame": 720,
+              "pose": "shocked"
+            },
+            {
+              "frame": 750,
+              "pose": "smug"
+            }
+          ],
+          "path": [
+            {
+              "frame": 728,
+              "pos": [
+                0.0,
+                120,
+                3.0
+              ]
+            },
+            {
+              "frame": 750,
+              "pos": [
+                0.0,
+                120,
+                0
+              ]
+            },
+            {
+              "frame": 899,
+              "pos": [
+                0.0,
+                120,
+                0
+              ]
+            }
+          ],
+          "motion": "idle"
+        }
+      ],
+      "props": [],
+      "gag": {
+        "type": "sparkle",
+        "frame": 750,
+        "character": "A",
+        "offset": [
+          -0.9,
+          1.0,
+          0.05
+        ]
+      },
+      "captions": [
+        {
+          "start": 730,
+          "end": 805,
+          "text": "Ia mendarat dengan penuh gaya."
+        },
+        {
+          "start": 815,
+          "end": 894,
+          "text": "Lantainya sama sekali tidak terkesan."
+        }
+      ],
+      "impact_frames": [
+        750
+      ],
+      "visual": "Kestrel drops in from above and lands in the plaza, striking a smug pose."
+    },
+    {
+      "id": "S06",
+      "zone": "Z06",
+      "location": "plaza",
+      "start": 900,
+      "end": 1079,
+      "camera": {
+        "type": "low angle",
+        "lens": 40,
+        "from": {
+          "pos": [
+            0.15,
+            143.0,
+            0.3
+          ],
+          "target": [
+            0.15,
+            150.0,
+            0.941
+          ]
+        },
+        "to": {
+          "pos": [
+            0.15,
+            143.6,
+            0.3
+          ],
+          "target": [
+            0.15,
+            150.0,
+            0.86
+          ]
+        }
+      },
+      "characters": [
+        {
+          "id": "A",
+          "poses": [
+            {
+              "frame": 900,
+              "pose": "idle"
+            },
+            {
+              "frame": 990,
+              "pose": "shocked"
+            }
+          ],
+          "path": [
+            {
+              "frame": 908,
+              "pos": [
+                -0.6,
+                150,
+                0
+              ]
+            },
+            {
+              "frame": 1079,
+              "pos": [
+                -0.6,
+                150,
+                0
+              ]
+            }
+          ],
+          "motion": "idle"
+        }
+      ],
+      "props": [
+        {
+          "type": "lever",
+          "pos": [
+            0.9,
+            150,
+            0
+          ],
+          "size": [
+            0.2,
+            0.2,
+            1.4
+          ],
+          "color": "#ffd21f",
+          "pull_at": 980
+        }
+      ],
+      "gag": {
+        "type": "question",
+        "frame": 940,
+        "character": "A",
+        "offset": [
+          0.5,
+          2.45,
+          0.05
+        ]
+      },
+      "captions": [
+        {
+          "start": 910,
+          "end": 985,
+          "text": "Sebuah tuas kuningan menunggu."
+        },
+        {
+          "start": 995,
+          "end": 1074,
+          "text": "Menariknya: keputusan terbaik hari ini."
+        }
+      ],
+      "impact_frames": [
+        980
+      ],
+      "visual": "Kestrel hesitates beside a tall gold lever, then yanks it down."
+    },
+    {
+      "id": "S07",
+      "zone": "Z07",
+      "location": "hall",
+      "start": 1080,
+      "end": 1259,
+      "camera": {
+        "type": "medium",
+        "lens": 42,
+        "from": {
+          "pos": [
+            0.0,
+            173.0,
+            1.3
+          ],
+          "target": [
+            0.0,
+            180.0,
+            0.909
+          ]
+        },
+        "to": {
+          "pos": [
+            0.0,
+            173.5,
+            1.3
+          ],
+          "target": [
+            0.0,
+            180.0,
+            0.847
+          ]
+        }
+      },
+      "characters": [
+        {
+          "id": "A",
+          "poses": [
+            {
+              "frame": 1080,
+              "pose": "idle"
+            },
+            {
+              "frame": 1110,
+              "pose": "shocked"
+            }
+          ],
+          "path": [
+            {
+              "frame": 1088,
+              "pos": [
+                0.0,
+                180,
+                0
+              ]
+            },
+            {
+              "frame": 1259,
+              "pos": [
+                0.0,
+                180,
+                0
+              ]
+            }
+          ],
+          "motion": "idle"
+        }
+      ],
+      "props": [
+        {
+          "type": "pillar",
+          "pos": [
+            -3.0,
+            181.5,
+            0
+          ],
+          "size": [
+            0.9,
+            0.9,
+            5.0
+          ],
+          "color": "#3a4660"
+        },
+        {
+          "type": "pillar",
+          "pos": [
+            3.0,
+            181.5,
+            0
+          ],
+          "size": [
+            0.9,
+            0.9,
+            5.0
+          ],
+          "color": "#3a4660"
+        }
+      ],
+      "gag": {
+        "type": "exclaim",
+        "frame": 1110,
+        "character": "A",
+        "offset": [
+          0.0,
+          2.6,
+          0.05
+        ]
+      },
+      "captions": [
+        {
+          "start": 1090,
+          "end": 1165,
+          "text": "Seluruh aula mendadak terbangun."
+        },
+        {
+          "start": 1175,
+          "end": 1254,
+          "text": "Debu pun ikut kaget."
+        }
+      ],
+      "impact_frames": [
+        1110
+      ],
+      "visual": "Stone pillars frame Kestrel as the whole hall wakes up in a flash of lamplight."
+    },
+    {
+      "id": "S08",
+      "zone": "Z08",
+      "location": "hall",
+      "start": 1260,
+      "end": 1439,
+      "camera": {
+        "type": "close-up",
+        "lens": 45,
+        "from": {
+          "pos": [
+            -0.1,
+            204.4,
+            1.5
+          ],
+          "target": [
+            -0.1,
+            210.0,
+            0.698
+          ]
+        },
+        "to": {
+          "pos": [
+            0.1,
+            204.7,
+            1.5
+          ],
+          "target": [
+            0.1,
+            210.0,
+            0.664
+          ]
+        }
+      },
+      "characters": [
+        {
+          "id": "A",
+          "poses": [
+            {
+              "frame": 1260,
+              "pose": "run"
+            }
+          ],
+          "path": [
+            {
+              "frame": 1268,
+              "pos": [
+                -0.3,
+                210,
+                0
+              ]
+            },
+            {
+              "frame": 1439,
+              "pos": [
+                0.3,
+                210,
+                0
+              ]
+            }
+          ],
+          "motion": "run"
+        }
+      ],
+      "props": [],
+      "gag": {
+        "type": "lines",
+        "frame": 1300,
+        "character": "A",
+        "offset": [
+          -0.95,
+          1.2,
+          0.05
+        ]
+      },
+      "captions": [
+        {
+          "start": 1270,
+          "end": 1345,
+          "text": "Kestrel berlari lagi, lebih kencang."
+        },
+        {
+          "start": 1355,
+          "end": 1434,
+          "text": "Pintu besar tinggal selangkah."
+        }
+      ],
+      "impact_frames": [
+        1300
+      ],
+      "visual": "Tight on Kestrel running at full speed down the hall, outline wobbling with effort."
+    },
+    {
+      "id": "S09",
+      "zone": "Z09",
+      "location": "hall",
+      "start": 1440,
+      "end": 1619,
+      "camera": {
+        "type": "wide",
+        "lens": 40,
+        "from": {
+          "pos": [
+            0.0,
+            227.0,
+            2.0
+          ],
+          "target": [
+            0.0,
+            239.0,
+            1.628
+          ]
+        },
+        "to": {
+          "pos": [
+            0.0,
+            230.5,
+            2.0
+          ],
+          "target": [
+            0.0,
+            241.5,
+            1.497
+          ]
+        }
+      },
+      "characters": [
+        {
+          "id": "A",
+          "poses": [
+            {
+              "frame": 1440,
+              "pose": "run"
+            },
+            {
+              "frame": 1500,
+              "pose": "shocked"
+            }
+          ],
+          "path": [
+            {
+              "frame": 1448,
+              "pos": [
+                0.0,
+                239.0,
+                0
+              ]
+            },
+            {
+              "frame": 1619,
+              "pos": [
+                0.0,
+                241.5,
+                0
+              ]
+            }
+          ],
+          "motion": "run"
+        }
+      ],
+      "props": [
+        {
+          "type": "door",
+          "pos": [
+            0.0,
+            243.5,
+            0
+          ],
+          "size": [
+            4.0,
+            0.5,
+            4.5
+          ],
+          "color": "#4a5a7a",
+          "open_at": 1500
+        }
+      ],
+      "gag": {
+        "type": "impact",
+        "frame": 1500,
+        "character": "A",
+        "offset": [
+          0.0,
+          1.3,
+          0.05
+        ]
+      },
+      "captions": [
+        {
+          "start": 1450,
+          "end": 1525,
+          "text": "Pintu terbuka dengan sangat dramatis."
+        },
+        {
+          "start": 1535,
+          "end": 1614,
+          "text": "Terlalu dramatis, sebenarnya."
+        }
+      ],
+      "impact_frames": [
+        1500
+      ],
+      "visual": "Wide shot: the great double door bursts open as Kestrel charges in."
+    },
+    {
+      "id": "S10",
+      "zone": "Z10",
+      "location": "terrace",
+      "start": 1620,
+      "end": 1799,
+      "camera": {
+        "type": "medium",
+        "lens": 40,
+        "from": {
+          "pos": [
+            0.0,
+            262.0,
+            1.4
+          ],
+          "target": [
+            0.0,
+            270.0,
+            1.087
+          ]
+        },
+        "to": {
+          "pos": [
+            0.0,
+            262.6,
+            1.4
+          ],
+          "target": [
+            0.0,
+            270.0,
+            1.009
+          ]
+        }
+      },
+      "characters": [
+        {
+          "id": "A",
+          "poses": [
+            {
+              "frame": 1620,
+              "pose": "idle"
+            },
+            {
+              "frame": 1700,
+              "pose": "smug"
+            }
+          ],
+          "path": [
+            {
+              "frame": 1628,
+              "pos": [
+                -0.9,
+                270,
+                0
+              ]
+            },
+            {
+              "frame": 1799,
+              "pos": [
+                -0.9,
+                270,
+                0
+              ]
+            }
+          ],
+          "motion": "idle"
+        },
+        {
+          "id": "B",
+          "poses": [
+            {
+              "frame": 1620,
+              "pose": "idle"
+            },
+            {
+              "frame": 1700,
+              "pose": "smug"
+            }
+          ],
+          "path": [
+            {
+              "frame": 1628,
+              "pos": [
+                0.9,
+                270,
+                0
+              ]
+            },
+            {
+              "frame": 1799,
+              "pos": [
+                0.9,
+                270,
+                0
+              ]
+            }
+          ],
+          "motion": "idle"
+        }
+      ],
+      "props": [],
+      "gag": {
+        "type": "music",
+        "frame": 1700,
+        "character": "B",
+        "offset": [
+          0.65,
+          2.5,
+          0.05
+        ]
+      },
+      "captions": [
+        {
+          "start": 1630,
+          "end": 1705,
+          "text": "Di teras, Vesper sudah menunggu."
+        },
+        {
+          "start": 1715,
+          "end": 1794,
+          "text": "Ia sudah di sini sejak tadi."
+        }
+      ],
+      "impact_frames": [
+        1700
+      ],
+      "visual": "On the terrace Kestrel and Vesper stand side by side, Vesper unimpressed and already there."
+    }
+  ]
+}
