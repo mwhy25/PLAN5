@@ -268,10 +268,35 @@ def _fcurves(idblock):
     return out
 
 
+_PREF_OK = [True]
+
+
+def _use_interp(owner, path, frame, interp):
+    """Make the NEXT keyframe use `interp`. Returns False when the preference is unavailable."""
+    if not _PREF_OK[0]:
+        return False
+    try:
+        bpy.context.preferences.edit.keyframe_new_interpolation_type = interp
+        return True
+    except Exception:
+        _PREF_OK[0] = False
+        print("[warn] keyframe interpolation preference unavailable; fixing interpolation per key instead")
+        return False
+
+
+def _fix_interp(owner, path, frame, interp):
+    """Fallback: set the interpolation of the key just inserted at `frame` on `path`."""
+    for fc in _fcurves(owner):
+        if fc.data_path != path:
+            continue
+        for kp in fc.keyframe_points:
+            if int(round(kp.co[0])) == int(frame):
+                kp.interpolation = interp
+
+
 def key(owner, path, frame, value, index=-1, interp="LINEAR"):
-    """Set a property and insert a keyframe with a given interpolation (via the pref default)."""
-    prefs = bpy.context.preferences.edit
-    prefs.keyframe_new_interpolation_type = interp
+    """Set a property and insert a keyframe with a given interpolation."""
+    pref = _use_interp(owner, path, frame, interp)
     if index >= 0:
         vec = list(getattr(owner, path))
         vec[index] = value
@@ -279,13 +304,16 @@ def key(owner, path, frame, value, index=-1, interp="LINEAR"):
     else:
         setattr(owner, path, value)
     owner.keyframe_insert(path, index=index, frame=frame)
+    if not pref:
+        _fix_interp(owner, path, frame, interp)
 
 
 def key_vec(owner, path, frame, vec, interp="LINEAR"):
-    prefs = bpy.context.preferences.edit
-    prefs.keyframe_new_interpolation_type = interp
+    pref = _use_interp(owner, path, frame, interp)
     setattr(owner, path, tuple(vec))
     owner.keyframe_insert(path, frame=frame)
+    if not pref:
+        _fix_interp(owner, path, frame, interp)
 
 
 def set_easing(owner, frames, interpolation="EXPO", easing="EASE_OUT", data_path="location"):
@@ -446,12 +474,20 @@ def setup_render(scene, style, total_frames):
         if _setattr_try(vs, "look", look):
             break
     img = scene.render.image_settings
-    img.file_format = "FFMPEG"
-    scene.render.ffmpeg.format = "MPEG4"
-    scene.render.ffmpeg.codec = "H264"
-    scene.render.ffmpeg.constant_rate_factor = "HIGH"
-    scene.render.ffmpeg.audio_codec = "NONE"
+    _setattr_try(img, "media_type", "VIDEO")  # Blender 5.x: pick video first, then the FFMPEG format
+    video_ok = _setattr_try(img, "file_format", "FFMPEG")
+    if video_ok:
+        ff = scene.render.ffmpeg
+        for name, val in (
+            ("format", "MPEG4"), ("codec", "H264"), ("constant_rate_factor", "HIGH"), ("audio_codec", "NONE"),
+        ):
+            _setattr_try(ff, name, val)
+    else:
+        print("[warn] FFMPEG video output not available here; --render will write PNG frames instead")
+        _setattr_try(img, "media_type", "IMAGE")
+        _setattr_try(img, "file_format", "PNG")
     scene.render.filepath = str(ROOT / "build" / "doodle_")
+    return video_ok
 
 
 def setup_compositor(scene):
@@ -470,13 +506,35 @@ def setup_compositor(scene):
     tree.nodes.clear()
     rl = tree.nodes.new("CompositorNodeRLayers")
     glare = tree.nodes.new("CompositorNodeGlare")
-    _setattr_try(glare, "glare_type", "FOG_GLOW")
-    _setattr_try(glare, "threshold", 1.0)
-    _setattr_try(glare, "mix", -0.3)
-    _setattr_try(glare, "quality", "HIGH")
-    comp = tree.nodes.new("CompositorNodeComposite")
-    tree.links.new(rl.outputs["Image"], glare.inputs["Image"])
-    tree.links.new(glare.outputs["Image"], comp.inputs["Image"])
+
+    def set_prop(node, attr, values, socket_names=()):
+        """Blender <= 4.x keeps these as node properties, 5.x moved them to input sockets."""
+        for v in values:
+            if _setattr_try(node, attr, v):
+                return True
+        for sname in socket_names:
+            if sname in node.inputs:
+                for v in values:
+                    try:
+                        node.inputs[sname].default_value = v
+                        return True
+                    except Exception:
+                        continue
+        return False
+
+    set_prop(glare, "glare_type", ("FOG_GLOW", "Fog Glow"), ("Type", "Glare Type"))
+    set_prop(glare, "threshold", (1.0,), ("Threshold",))
+    set_prop(glare, "mix", (-0.3,), ("Mix",))
+    set_prop(glare, "quality", ("HIGH", "High"), ("Quality",))
+    comp = _try(tree.nodes.new, "CompositorNodeComposite")
+    if comp is None:  # 5.x compositor node groups end in a Group Output
+        comp = tree.nodes.new("NodeGroupOutput")
+        _try(tree.interface.new_socket, "Image", in_out="OUTPUT", socket_type="NodeSocketColor")
+    src = rl.outputs["Image"]
+    if "Image" in glare.inputs:
+        tree.links.new(src, glare.inputs["Image"])
+        src = glare.outputs["Image"]
+    tree.links.new(src, comp.inputs[0])
 
 
 def setup_world(scene, tl, style):
@@ -576,9 +634,12 @@ def build_all(timeline_path: Path, style_path: Path, out_blend: Path | None, ren
         "env": new_collection(scene, "03_Environment"),
         "chars": new_collection(scene, "04_Characters_Props"),
     }
-    setup_render(scene, style, total)
+    video_ok = setup_render(scene, style, total)
     setup_world(scene, tl, style)
-    setup_compositor(scene)
+    try:
+        setup_compositor(scene)
+    except Exception as exc:  # bloom is polish; never let it stop the scene build
+        print(f"[warn] compositor setup failed ({exc}); bloom skipped")
 
     # ---- camera rig -----------------------------------------------------------
     cam_data = bpy.data.cameras.new("Camera")
@@ -713,7 +774,7 @@ def build_all(timeline_path: Path, style_path: Path, out_blend: Path | None, ren
         bpy.ops.wm.save_as_mainfile(filepath=str(out_blend))
         print(f"[OK] saved {out_blend}")
     if render:
-        scene.render.filepath = str(ROOT / "build" / "doodle.mp4")
+        scene.render.filepath = str(ROOT / "build" / ("doodle.mp4" if video_ok else "frames/f_"))
         bpy.ops.render.render(animation=True)
         print(f"[OK] rendered {scene.render.filepath}")
 
